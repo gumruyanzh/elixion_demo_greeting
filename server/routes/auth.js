@@ -1,0 +1,29 @@
+const express = require('express');
+const router = express.Router();
+const authController = require('../controllers/authController');
+const { authenticate } = require('../middleware/authMiddleware');
+const {
+  registerValidation,
+  loginValidation,
+  handleValidationErrors,
+} = require('../middleware/validation');
+
+// Public routes
+router.post(
+  '/register',
+  registerValidation,
+  handleValidationErrors,
+  authController.register
+);
+
+router.post(
+  '/login',
+  loginValidation,
+  handleValidationErrors,
+  authController.login
+);
+
+// Protected routes
+router.get('/me', authenticate, authController.getProfile);
+
+module.exports = router;
